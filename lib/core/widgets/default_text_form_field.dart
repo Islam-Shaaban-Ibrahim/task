@@ -8,7 +8,7 @@ class DefaultTextFormField extends StatefulWidget {
     required this.controller,
     this.validator,
     this.isPassword = false,
-    required this.keyBoardType,
+
     this.suffix,
     this.maxLength,
   });
@@ -17,7 +17,7 @@ class DefaultTextFormField extends StatefulWidget {
 
   final bool isPassword;
   final Widget? suffix;
-  final TextInputType keyBoardType;
+
   final TextEditingController controller;
   final String? Function(String?)? validator;
 
@@ -33,11 +33,11 @@ class _DefaultTextFormFieldState extends State<DefaultTextFormField> {
     return TextFormField(
       maxLength: widget.maxLength,
       obscureText: widget.isPassword ? isObscure : false,
-      keyboardType: widget.keyBoardType,
       validator: widget.validator,
+
       controller: widget.controller,
       decoration: InputDecoration(
-        errorStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
+        errorStyle: Theme.of(context).textTheme.titleSmall?.copyWith(
           color: ColorsManager.redColor,
           fontSize: 16,
           fontWeight: FontWeight.bold,
@@ -58,7 +58,7 @@ class _DefaultTextFormFieldState extends State<DefaultTextFormField> {
         ),
         enabledBorder: OutlineInputBorder(
           borderSide: const BorderSide(
-            color: ColorsManager.whiteColor,
+            color: ColorsManager.primaryColor,
             width: 2,
           ),
           borderRadius: BorderRadius.circular(15),

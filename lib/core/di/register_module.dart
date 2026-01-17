@@ -11,6 +11,7 @@ abstract class RegisterModule {
       BaseOptions(
         baseUrl: APIConstants.baseUrl,
         receiveDataWhenStatusError: true,
+        connectTimeout: Duration(milliseconds: 500),
       ),
     );
     dio.interceptors.add(
@@ -22,15 +23,17 @@ abstract class RegisterModule {
           }
           return handler.next(options);
         },
-        onResponse: (response, handler) async {
-          if (response.data != null || response.data['status'] == false) {
-            handler.reject(
+        onResponse: (response, handler) {
+          final data = response.data;
+          if (data is Map && data['status'] == false) {
+            return handler.reject(
               DioException(
                 requestOptions: response.requestOptions,
                 response: response,
               ),
             );
           }
+          return handler.next(response);
         },
       ),
     );

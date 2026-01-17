@@ -1,0 +1,139 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:task/core/router/app_router.dart';
+import 'package:task/core/utils/helper_methods.dart';
+import 'package:task/core/utils/validator.dart';
+import 'package:task/core/widgets/custom_button.dart';
+import 'package:task/core/widgets/default_text_form_field.dart';
+import 'package:task/features/auth/domain/entities/user_entity.dart';
+import 'package:task/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:task/features/auth/presentation/cubit/auth_states.dart';
+
+class RegisterScreen extends StatefulWidget {
+  const RegisterScreen({super.key});
+
+  @override
+  State<RegisterScreen> createState() => _RegisterScreenState();
+}
+
+class _RegisterScreenState extends State<RegisterScreen> {
+  late final TextEditingController nameController;
+  late final TextEditingController emailController;
+  late final TextEditingController passwordController;
+  late final TextEditingController confirmPasswordController;
+
+  final _formKey = GlobalKey<FormState>();
+
+  @override
+  void initState() {
+    super.initState();
+
+    nameController = TextEditingController(text: 'John Doe');
+    emailController = TextEditingController(text: 'enI5Q@example.com');
+    passwordController = TextEditingController(text: '12345678');
+    confirmPasswordController = TextEditingController(text: '12345678');
+  }
+
+  @override
+  void dispose() {
+    nameController.dispose();
+    emailController.dispose();
+    passwordController.dispose();
+    confirmPasswordController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final style = Theme.of(context).textTheme;
+    return BlocListener<AuthCubit, AuthStates>(
+      listener: (_, state) {
+        if (state is AuthSuccess) {
+          showSnackBar('Registration successful', context);
+          Navigator.pushNamed(
+            context,
+            AppRoutes.verifyEmail,
+            arguments: state.user,
+          );
+        }
+        if (state is AuthError) {
+          showSnackBar(state.message, context);
+        }
+      },
+      child: Scaffold(
+        body: SingleChildScrollView(
+          child: Form(
+            key: _formKey,
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: 15,
+                children: [
+                  const SizedBox(height: 30),
+                  Text('Welcome to RoleMate', style: style.titleLarge),
+                  const SizedBox(height: 10),
+                  Text('Name', style: style.titleMedium),
+                  DefaultTextFormField(
+                    hintText: 'Enter your name',
+                    validator: Validator.isValidName,
+                    controller: nameController,
+                  ),
+                  Text('Email', style: style.titleMedium),
+                  DefaultTextFormField(
+                    hintText: 'Enter your email',
+                    validator: Validator.isValidEmail,
+                    controller: emailController,
+                  ),
+                  Text('Password', style: style.titleMedium),
+                  DefaultTextFormField(
+                    isPassword: true,
+                    hintText: 'Enter your password',
+                    validator: Validator.isValidPassword,
+                    controller: passwordController,
+                  ),
+                  Text('Confirm Password', style: style.titleMedium),
+                  DefaultTextFormField(
+                    isPassword: true,
+                    hintText: 'confirm password',
+                    validator: (value) {
+                      return Validator.confirmPassword(
+                        value,
+                        passwordController.text,
+                      );
+                    },
+                    controller: confirmPasswordController,
+                  ),
+                  const SizedBox(height: 10),
+                  Center(
+                    child: BlocBuilder<AuthCubit, AuthStates>(
+                      builder: (context, state) {
+                        return CustomButton(
+                          title: 'Create Account',
+                          isLoading: state is AuthLoading,
+                          onPressed: () {
+                            if (_formKey.currentState!.validate()) {
+                              final params = RegisterParams(
+                                name: nameController.text,
+                                email: emailController.text,
+                                password: passwordController.text,
+                                passwordConfirmation:
+                                    confirmPasswordController.text,
+                              );
+                              context.read<AuthCubit>().register(params);
+                            }
+                          },
+                        );
+                      },
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

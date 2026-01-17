@@ -1,4 +1,6 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:task/features/auth/domain/entities/user_entity.dart';
 
 String _getErrorMessageFromResponse(Map<String, dynamic> json) {
   final errorsJson = json['errors'] as Map<String, dynamic>?;
@@ -45,3 +47,20 @@ String mapException(Object error) {
 
   return "An unexpected error occurred. Please try again.";
 }
+
+Role getRole(String role) {
+  switch (role) {
+    case 'user':
+      return Role.user;
+    case 'admin':
+      return Role.admin;
+    case 'manager':
+      return Role.manager;
+    default:
+      return Role.user;
+  }
+}
+
+void showSnackBar(String message, BuildContext context) => ScaffoldMessenger.of(
+  context,
+).showSnackBar(SnackBar(content: Text(message)));

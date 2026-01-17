@@ -1,22 +1,32 @@
 class Validator {
-  static bool isValidEmail(String? value) {
-    if (value == null) return false;
-    return RegExp(r'^.+@[a-zA-Z]+\.{1}[a-zA-Z]+(\.{0,1}[a-zA-Z]+)$')
-        .hasMatch(value);
+  static String? isValidEmail(String? value) {
+    if (value == null || value.isEmpty) return 'Email is required';
+
+    final isValid = RegExp(
+      r'^.+@[a-zA-Z]+\.{1}[a-zA-Z]+(\.{0,1}[a-zA-Z]+)$',
+    ).hasMatch(value);
+
+    return isValid ? null : 'Enter a valid email';
   }
 
-  static bool isValidPassword(String? value) {
-    if (value == null) return false;
-    return value.trim().length >= 6 && value.trim().length <= 20;
+  static String? isValidPassword(String? value) {
+    if (value == null || value.isEmpty) return 'Password is required';
+    final isValid = value.trim().length >= 8;
+
+    return isValid ? null : 'Password must be at least 8 characters';
   }
 
-  static bool isValidEgPhone(String? value) {
-    if (value == null) return false;
-    return RegExp(r'^(010|011|012|015)[0-9]{8}$').hasMatch(value);
+  static String? confirmPassword(String? value, String? password) {
+    if (value == null || value.isEmpty) return 'confirm password is required';
+    final isValid = value.trim() == password?.trim();
+
+    return isValid ? null : 'Password not match';
   }
 
-  static bool hasMinLength(String? value, {int minLength = 1}) {
-    if (value == null) return false;
-    return value.trim().length >= minLength;
+  static String? isValidName(String? value) {
+    if (value == null || value.isEmpty) return 'Name is required';
+    return value.trim().length >= 3
+        ? null
+        : 'Name must be at least 3 characters';
   }
 }
