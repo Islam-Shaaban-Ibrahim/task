@@ -3,7 +3,10 @@ import 'package:task/features/auth/domain/entities/user_entity.dart';
 
 extension AuthStatesX on AuthStates {
   bool get isAuth =>
-      this is AuthError || this is AuthLoading || this is AuthSuccess;
+      this is AuthError ||
+      this is AuthLoading ||
+      this is AuthSuccess ||
+      this is LogoutSuccess;
   bool get isVerifyEmail =>
       this is VerifyEmailError ||
       this is VerifyEmailLoading ||
@@ -47,6 +50,12 @@ class AuthError extends AuthStates {
   const AuthError(this.message);
   @override
   List<Object?> get props => [message];
+}
+
+class LogoutSuccess extends AuthStates {
+  const LogoutSuccess();
+  @override
+  List<Object?> get props => [];
 }
 
 class VerifyEmailLoading extends AuthStates {

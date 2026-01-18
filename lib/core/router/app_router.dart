@@ -6,6 +6,8 @@ import 'package:task/features/auth/presentation/screens/forgot_password_screen.d
 import 'package:task/features/auth/presentation/screens/login_screen.dart';
 import 'package:task/features/auth/presentation/screens/register_screen.dart';
 import 'package:task/features/auth/presentation/screens/reset_password_screen.dart';
+import 'package:task/features/home/presentation/screens/home_screen.dart';
+import 'package:task/features/profile/presentation/screens/profile_screen.dart';
 
 class AppRouter {
   static Route<dynamic> generateRoute(RouteSettings settings) {
@@ -30,6 +32,12 @@ class AppRouter {
           builder: (_) =>
               ResetPasswordScreen(email: settings.arguments as String),
         );
+      case AppRoutes.home:
+        return MaterialPageRoute(
+          builder: (_) => HomeScreen(user: settings.arguments as UserEntity),
+        );
+      case AppRoutes.profile:
+        return MaterialPageRoute(builder: (_) => ProfileScreen());
 
       default:
         return MaterialPageRoute(

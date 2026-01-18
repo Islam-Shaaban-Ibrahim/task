@@ -5,6 +5,7 @@ class APIConstants {
   static const String verifyEmailEndPoint = '/verify';
   static const String forgotPasswordEmailEndPoint = '/forgot-password';
   static const String resetPasswordEmailEndPoint = '/reset-password';
+  static const String profileEndPoint = '/profile';
 }
 
 class CacheConstants {

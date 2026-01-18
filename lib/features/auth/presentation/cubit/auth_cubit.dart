@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:task/features/auth/domain/use_cases/forgot_password_use_case.dart';
 import 'package:task/features/auth/domain/use_cases/login_use_case.dart';
+import 'package:task/features/auth/domain/use_cases/logout_use_case.dart';
 import 'package:task/features/auth/domain/use_cases/register_use_case.dart';
 import 'package:task/features/auth/domain/use_cases/reset_password_use_case.dart';
 import 'package:task/features/auth/domain/use_cases/verify_email_use_case.dart';
@@ -14,12 +15,14 @@ class AuthCubit extends Cubit<AuthStates> {
   final VerifyEmailUseCase _verifyEmailUseCase;
   final ForgotPasswordUseCase _forgotPasswordUseCase;
   final ResetPasswordUseCase _resetPasswordUseCase;
+  final LogoutUseCase _logoutUseCase;
   AuthCubit(
     this._registerUseCase,
     this._verifyEmailUseCase,
     this._loginUseCase,
     this._forgotPasswordUseCase,
     this._resetPasswordUseCase,
+    this._logoutUseCase,
   ) : super(AuthInitial());
 
   Future<void> register(RegisterParams params) async {
@@ -70,6 +73,15 @@ class AuthCubit extends Cubit<AuthStates> {
     result.when(
       (error) => emit(ResetPasswordError(error)),
       (user) => emit(ResetPasswordSuccess()),
+    );
+  }
+
+  Future<void> logout() async {
+    emit(AuthLoading());
+    final result = await _logoutUseCase.call();
+    result.when(
+      (error) => emit(AuthError(error)),
+      (user) => emit(LogoutSuccess()),
     );
   }
 }

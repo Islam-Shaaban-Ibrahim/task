@@ -21,12 +21,24 @@ import '../../features/auth/domain/repository/auth_repository.dart' as _i961;
 import '../../features/auth/domain/use_cases/forgot_password_use_case.dart'
     as _i897;
 import '../../features/auth/domain/use_cases/login_use_case.dart' as _i1038;
+import '../../features/auth/domain/use_cases/logout_use_case.dart' as _i698;
 import '../../features/auth/domain/use_cases/register_use_case.dart' as _i1010;
 import '../../features/auth/domain/use_cases/reset_password_use_case.dart'
     as _i169;
 import '../../features/auth/domain/use_cases/verify_email_use_case.dart'
     as _i421;
 import '../../features/auth/presentation/cubit/auth_cubit.dart' as _i117;
+import '../../features/profile/data/data_source/profile_data_source.dart'
+    as _i519;
+import '../../features/profile/data/data_source/profile_data_source_impl.dart'
+    as _i853;
+import '../../features/profile/data/repository/profile_repository_impl.dart'
+    as _i309;
+import '../../features/profile/domain/repository/profile_repository.dart'
+    as _i364;
+import '../../features/profile/domain/use_cases/get_profile_use_case.dart'
+    as _i110;
+import '../../features/profile/presentation/cubit/profile_cubit.dart' as _i36;
 import '../storage/secure_storage.dart' as _i619;
 import 'register_module.dart' as _i291;
 
@@ -40,6 +52,18 @@ extension GetItInjectableX on _i174.GetIt {
     final registerModule = _$RegisterModule();
     gh.lazySingleton<_i361.Dio>(() => registerModule.dio);
     gh.lazySingleton<_i619.SecureStorage>(() => _i619.SecureStorage());
+    gh.lazySingleton<_i519.ProfileDataSource>(
+      () => _i853.ProfileDataSourceImpl(gh<_i361.Dio>()),
+    );
+    gh.lazySingleton<_i364.ProfileRepository>(
+      () => _i309.ProfileRepositoryImpl(gh<_i519.ProfileDataSource>()),
+    );
+    gh.singleton<_i110.GetProfileUseCase>(
+      () => _i110.GetProfileUseCase(gh<_i364.ProfileRepository>()),
+    );
+    gh.singleton<_i36.ProfileCubit>(
+      () => _i36.ProfileCubit(gh<_i110.GetProfileUseCase>()),
+    );
     gh.lazySingleton<_i364.AuthDataSource>(
       () => _i985.AuthDataSourceImpl(gh<_i361.Dio>()),
     );
@@ -54,6 +78,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.singleton<_i1038.LoginUseCase>(
       () => _i1038.LoginUseCase(gh<_i961.AuthRepository>()),
+    );
+    gh.singleton<_i698.LogoutUseCase>(
+      () => _i698.LogoutUseCase(gh<_i961.AuthRepository>()),
     );
     gh.singleton<_i1010.RegisterUseCase>(
       () => _i1010.RegisterUseCase(gh<_i961.AuthRepository>()),
@@ -71,6 +98,7 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i1038.LoginUseCase>(),
         gh<_i897.ForgotPasswordUseCase>(),
         gh<_i169.ResetPasswordUseCase>(),
+        gh<_i698.LogoutUseCase>(),
       ),
     );
     return this;

@@ -43,6 +43,7 @@ class AuthRepositoryImpl implements AuthRepository {
         email: email,
         verificationCode: verificationCode,
       );
+      await _verifyUser();
       return Result.success(response);
     } catch (e) {
       return Result.failure(mapException(e));
@@ -88,6 +89,26 @@ class AuthRepositoryImpl implements AuthRepository {
       return Result.success(response);
     } catch (e) {
       return Result.failure(mapException(e));
+    }
+  }
+
+  Future<void> _verifyUser() async {
+    final json = await _secureStorage.get(CacheConstants.user);
+    if (json != null) {
+      final userJson = jsonDecode(json) as Map<String, dynamic>;
+      userJson['verification_code'] = null;
+      await _secureStorage.save(CacheConstants.user, jsonEncode(userJson));
+    }
+  }
+
+  @override
+  Future<Result<bool>> logout() async {
+    try {
+      await _secureStorage.deleteAll();
+
+      return Result.success(true);
+    } catch (e) {
+      return Result.failure(e.toString());
     }
   }
 }

@@ -1,6 +1,12 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:task/core/constants.dart';
+import 'package:task/core/di/service_locator.dart';
 import 'package:task/core/router/app_router.dart';
+import 'package:task/core/storage/secure_storage.dart';
 import 'package:task/core/theming/app_colors.dart';
+import 'package:task/features/auth/data/models/user_model.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -13,9 +19,39 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    Future.delayed(const Duration(milliseconds: 300), () {
-      if (mounted) Navigator.pushReplacementNamed(context, AppRoutes.register);
-    });
+    handleNavigation();
+  }
+
+  void handleNavigation() async {
+    final storage = serviceLocator<SecureStorage>();
+    final token = await storage.get(CacheConstants.tokenKey);
+
+    if (token == null && mounted) {
+      Navigator.pushNamedAndRemoveUntil(
+        context,
+        AppRoutes.login,
+        (route) => false,
+      );
+    } else {
+      final json = await storage.get(CacheConstants.user);
+      if (json != null && mounted) {
+        final user = UserModel.fromJson(jsonDecode(json)).toEntity;
+        if (user.isVerified) {
+          Navigator.pushNamedAndRemoveUntil(
+            context,
+            AppRoutes.home,
+            (route) => false,
+            arguments: user,
+          );
+        } else {
+          Navigator.pushNamedAndRemoveUntil(
+            context,
+            AppRoutes.login,
+            (route) => false,
+          );
+        }
+      }
+    }
   }
 
   @override

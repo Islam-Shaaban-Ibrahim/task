@@ -15,4 +15,5 @@ abstract class AuthRepository {
     required String password,
   });
   Future<Result<bool>> resetPassword(ResetPasswordParams params);
+  Future<Result<bool>> logout();
 }

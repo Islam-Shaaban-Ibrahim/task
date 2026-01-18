@@ -4,7 +4,7 @@ import 'package:task/core/theming/app_colors.dart';
 class MyAppTheme {
   static ThemeData mainTheme = ThemeData(
     appBarTheme: const AppBarTheme(
-      iconTheme: IconThemeData(color: ColorsManager.primaryColor),
+      iconTheme: IconThemeData(color: ColorsManager.whiteColor),
       backgroundColor: ColorsManager.primaryColor,
       centerTitle: true,
     ),

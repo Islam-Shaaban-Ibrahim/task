@@ -49,6 +49,12 @@ class _LoginScreenState extends State<LoginScreen> {
         if (state is AuthSuccess) {
           showSnackBar('Login successful', context);
           if (state.user.isVerified) {
+            Navigator.pushNamedAndRemoveUntil(
+              context,
+              AppRoutes.home,
+              (route) => false,
+              arguments: state.user,
+            );
           } else {
             Navigator.pushNamed(
               context,

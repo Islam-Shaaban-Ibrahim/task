@@ -79,9 +79,9 @@ class _EmailVerificationScreenState extends State<EmailVerificationScreen> {
               showSnackBar('Verification successful', context);
               Navigator.pushNamedAndRemoveUntil(
                 context,
-                AppRoutes.login,
+                AppRoutes.home,
                 (route) => false,
-                arguments: widget.user.email,
+                arguments: widget.user,
               );
             }
 
