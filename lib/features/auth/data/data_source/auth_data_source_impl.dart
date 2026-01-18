@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:injectable/injectable.dart';
 import 'package:task/core/utils/constants.dart';
 import 'package:task/features/auth/data/data_source/auth_data_source.dart';
@@ -61,4 +62,29 @@ class AuthDataSourceImpl implements AuthDataSource {
     );
     return response.data['status'] ?? false;
   }
+
+  @override
+  Future<Map<String, dynamic>> socialLogin() async {
+    try {
+      // we need to create Google account so that we can get token
+      final token = await _getGoogleToken();
+    } catch (e) {}
+
+    final response = await _dio.post(
+      APIConstants.socialLoginEndPoint,
+      data: {'access_token': 'token', 'provider': 'google'},
+    );
+    return response.data['data'];
+  }
+}
+
+Future<String?> _getGoogleToken() async {
+  final googleSignIn = GoogleSignIn.instance;
+
+  await googleSignIn.initialize(serverClientId: 'SERVER_CLIENT_ID');
+  final googleAccount = await googleSignIn.authenticate();
+
+  final idToken = googleAccount.authentication.idToken;
+
+  return idToken;
 }

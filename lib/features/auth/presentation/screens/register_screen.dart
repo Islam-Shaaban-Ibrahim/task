@@ -130,6 +130,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       },
                     ),
                   ),
+                  Center(
+                    child: ElevatedButton(
+                      onPressed: () {
+                        context.read<AuthCubit>().socialLogin();
+                      },
+                      child: Text('Google SignUp', style: style.titleMedium),
+                    ),
+                  ),
                   const SizedBox(height: 20),
                   Center(
                     child: TextButton(

@@ -123,6 +123,15 @@ class _LoginScreenState extends State<LoginScreen> {
                       },
                     ),
                   ),
+
+                  Center(
+                    child: ElevatedButton(
+                      onPressed: () {
+                        context.read<AuthCubit>().socialLogin();
+                      },
+                      child: Text('Google Login', style: style.titleMedium),
+                    ),
+                  ),
                   const SizedBox(height: 30),
                   Center(
                     child: TextButton(

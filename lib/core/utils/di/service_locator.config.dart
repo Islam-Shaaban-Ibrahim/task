@@ -26,6 +26,8 @@ import '../../../features/auth/domain/use_cases/logout_use_case.dart' as _i1053;
 import '../../../features/auth/domain/use_cases/register_use_case.dart' as _i99;
 import '../../../features/auth/domain/use_cases/reset_password_use_case.dart'
     as _i107;
+import '../../../features/auth/domain/use_cases/social_login_use_case.dart'
+    as _i372;
 import '../../../features/auth/domain/use_cases/verify_email_use_case.dart'
     as _i554;
 import '../../../features/auth/presentation/cubit/auth_cubit.dart' as _i1066;
@@ -129,6 +131,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.singleton<_i107.ResetPasswordUseCase>(
       () => _i107.ResetPasswordUseCase(gh<_i754.AuthRepository>()),
     );
+    gh.singleton<_i372.SocialLoginUseCase>(
+      () => _i372.SocialLoginUseCase(gh<_i754.AuthRepository>()),
+    );
     gh.singleton<_i554.VerifyEmailUseCase>(
       () => _i554.VerifyEmailUseCase(gh<_i754.AuthRepository>()),
     );
@@ -140,6 +145,7 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i809.ForgotPasswordUseCase>(),
         gh<_i107.ResetPasswordUseCase>(),
         gh<_i1053.LogoutUseCase>(),
+        gh<_i372.SocialLoginUseCase>(),
       ),
     );
     gh.factory<_i893.HomeCubit>(

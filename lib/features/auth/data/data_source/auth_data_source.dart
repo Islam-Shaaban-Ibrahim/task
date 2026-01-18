@@ -14,4 +14,5 @@ abstract class AuthDataSource {
     required String password,
   });
   Future<bool> resetPassword(ResetPasswordParams params);
+  Future<Map<String, dynamic>> socialLogin();
 }

@@ -14,6 +14,7 @@ abstract class AuthRepository {
     required String email,
     required String password,
   });
+  Future<Result<UserEntity>> socialLogin();
   Future<Result<bool>> resetPassword(ResetPasswordParams params);
   Future<Result<bool>> logout();
 }

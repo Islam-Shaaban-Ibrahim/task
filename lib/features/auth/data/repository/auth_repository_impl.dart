@@ -111,4 +111,17 @@ class AuthRepositoryImpl implements AuthRepository {
       return Result.failure(e.toString());
     }
   }
+
+  @override
+  Future<Result<UserEntity>> socialLogin() async {
+    try {
+      final response = await _dataSource.socialLogin();
+      final user = UserModel.fromJson(response['user']);
+      await _secureStorage.save(CacheConstants.tokenKey, response['token']);
+      await _secureStorage.save(CacheConstants.user, jsonEncode(user.toJson()));
+      return Result.success(user.toEntity);
+    } catch (e) {
+      return Result.failure(mapException(e));
+    }
+  }
 }

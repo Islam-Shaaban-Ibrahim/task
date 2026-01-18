@@ -5,6 +5,7 @@ import 'package:task/features/auth/domain/use_cases/login_use_case.dart';
 import 'package:task/features/auth/domain/use_cases/logout_use_case.dart';
 import 'package:task/features/auth/domain/use_cases/register_use_case.dart';
 import 'package:task/features/auth/domain/use_cases/reset_password_use_case.dart';
+import 'package:task/features/auth/domain/use_cases/social_login_use_case.dart';
 import 'package:task/features/auth/domain/use_cases/verify_email_use_case.dart';
 import 'package:task/features/auth/presentation/cubit/auth_states.dart';
 
@@ -16,6 +17,7 @@ class AuthCubit extends Cubit<AuthStates> {
   final ForgotPasswordUseCase _forgotPasswordUseCase;
   final ResetPasswordUseCase _resetPasswordUseCase;
   final LogoutUseCase _logoutUseCase;
+  final SocialLoginUseCase _socialLoginUseCase;
   AuthCubit(
     this._registerUseCase,
     this._verifyEmailUseCase,
@@ -23,6 +25,7 @@ class AuthCubit extends Cubit<AuthStates> {
     this._forgotPasswordUseCase,
     this._resetPasswordUseCase,
     this._logoutUseCase,
+    this._socialLoginUseCase,
   ) : super(AuthInitial());
 
   Future<void> register(RegisterParams params) async {
@@ -82,6 +85,15 @@ class AuthCubit extends Cubit<AuthStates> {
     result.when(
       (error) => emit(AuthError(error)),
       (user) => emit(LogoutSuccess()),
+    );
+  }
+
+  Future<void> socialLogin() async {
+    emit(AuthLoading());
+    final result = await _socialLoginUseCase.call();
+    result.when(
+      (error) => emit(AuthError(error)),
+      (user) => emit(AuthSuccess(user)),
     );
   }
 }
