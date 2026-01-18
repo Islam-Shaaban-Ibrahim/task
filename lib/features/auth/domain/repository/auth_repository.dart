@@ -1,5 +1,5 @@
-import 'package:task/core/result.dart';
-import 'package:task/features/auth/domain/entities/user_entity.dart';
+import 'package:task/core/utils/result.dart';
+import 'package:task/core/domain/entities/user_entity.dart';
 import 'package:task/features/auth/domain/use_cases/register_use_case.dart';
 import 'package:task/features/auth/domain/use_cases/reset_password_use_case.dart';
 

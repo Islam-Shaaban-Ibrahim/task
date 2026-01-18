@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:task/core/theming/app_colors.dart';
+import 'package:task/core/utils/theming/app_colors.dart';
 
 class ErrorIndicator extends StatelessWidget {
   const ErrorIndicator({super.key, required this.message, this.onPressed});

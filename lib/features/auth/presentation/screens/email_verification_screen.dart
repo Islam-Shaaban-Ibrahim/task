@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:task/core/router/app_router.dart';
-import 'package:task/core/theming/app_colors.dart';
+import 'package:task/core/utils/router/app_router.dart';
+import 'package:task/core/utils/theming/app_colors.dart';
 import 'package:task/core/utils/helper_methods.dart';
-import 'package:task/core/widgets/custom_button.dart';
-import 'package:task/features/auth/domain/entities/user_entity.dart';
+import 'package:task/core/presentation/widgets/custom_button.dart';
+import 'package:task/core/domain/entities/user_entity.dart';
 import 'package:task/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:task/features/auth/presentation/cubit/auth_states.dart';
 

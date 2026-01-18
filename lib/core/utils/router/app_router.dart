@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:task/core/screens/splash_screen.dart';
-import 'package:task/features/auth/domain/entities/user_entity.dart';
+import 'package:task/core/presentation/screens/splash_screen.dart';
+import 'package:task/core/domain/entities/user_entity.dart';
 import 'package:task/features/auth/presentation/screens/email_verification_screen.dart';
 import 'package:task/features/auth/presentation/screens/forgot_password_screen.dart';
 import 'package:task/features/auth/presentation/screens/login_screen.dart';

@@ -1,8 +1,8 @@
 import 'package:injectable/injectable.dart';
-import 'package:task/core/result.dart';
+import 'package:task/core/utils/result.dart';
 import 'package:task/core/utils/helper_methods.dart';
-import 'package:task/features/auth/data/models/user_model.dart';
-import 'package:task/features/auth/domain/entities/user_entity.dart';
+import 'package:task/core/data/models/user_model.dart';
+import 'package:task/core/domain/entities/user_entity.dart';
 import 'package:task/features/profile/data/data_source/profile_data_source.dart';
 import 'package:task/features/profile/domain/repository/profile_repository.dart';
 

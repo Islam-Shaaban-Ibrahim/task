@@ -1,4 +1,4 @@
-import 'package:task/features/auth/data/models/user_model.dart';
+import 'package:task/core/data/models/user_model.dart';
 import 'package:task/features/auth/domain/use_cases/register_use_case.dart';
 import 'package:task/features/auth/domain/use_cases/reset_password_use_case.dart';
 

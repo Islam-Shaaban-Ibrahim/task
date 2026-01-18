@@ -1,5 +1,5 @@
 import 'package:task/core/utils/helper_methods.dart';
-import 'package:task/features/auth/domain/entities/user_entity.dart';
+import 'package:task/core/domain/entities/user_entity.dart';
 
 class UserModel {
   final String name;

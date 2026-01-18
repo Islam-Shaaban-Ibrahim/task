@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:task/features/auth/domain/entities/user_entity.dart';
+import 'package:task/core/domain/entities/user_entity.dart';
 
 extension AuthStatesX on AuthStates {
   bool get isAuth =>

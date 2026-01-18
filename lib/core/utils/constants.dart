@@ -6,6 +6,11 @@ class APIConstants {
   static const String forgotPasswordEmailEndPoint = '/forgot-password';
   static const String resetPasswordEmailEndPoint = '/reset-password';
   static const String profileEndPoint = '/profile';
+  static const String usersEndPoint = '/users';
+  static String toggleUserBanStatusEndPoint(int userId) => '/users/$userId/ban';
+  static String deleteUserEndPoint(int userId) => '/users/$userId';
+  static const String statsEndPoint = '/stats';
+  static const String reportsEndPoint = '/reports';
 }
 
 class CacheConstants {

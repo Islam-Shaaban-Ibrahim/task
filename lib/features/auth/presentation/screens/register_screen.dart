@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:task/core/router/app_router.dart';
+import 'package:task/core/utils/router/app_router.dart';
 import 'package:task/core/utils/helper_methods.dart';
 import 'package:task/core/utils/validator.dart';
-import 'package:task/core/widgets/custom_button.dart';
-import 'package:task/core/widgets/default_text_form_field.dart';
+import 'package:task/core/presentation/widgets/custom_button.dart';
+import 'package:task/core/presentation/widgets/default_text_form_field.dart';
 import 'package:task/features/auth/domain/use_cases/register_use_case.dart';
 import 'package:task/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:task/features/auth/presentation/cubit/auth_states.dart';

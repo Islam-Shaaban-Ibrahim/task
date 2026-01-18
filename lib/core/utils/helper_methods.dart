@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:task/features/auth/domain/entities/user_entity.dart';
+import 'package:task/core/domain/entities/user_entity.dart';
 
 String _getErrorMessageFromResponse(Map<String, dynamic> json) {
   final errorsJson = json['errors'] as Map<String, dynamic>?;

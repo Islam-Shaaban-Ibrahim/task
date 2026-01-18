@@ -1,12 +1,12 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:task/core/constants.dart';
-import 'package:task/core/di/service_locator.dart';
-import 'package:task/core/router/app_router.dart';
-import 'package:task/core/storage/secure_storage.dart';
-import 'package:task/core/theming/app_colors.dart';
-import 'package:task/features/auth/data/models/user_model.dart';
+import 'package:task/core/utils/constants.dart';
+import 'package:task/core/utils/di/service_locator.dart';
+import 'package:task/core/utils/router/app_router.dart';
+import 'package:task/core/utils/storage/secure_storage.dart';
+import 'package:task/core/utils/theming/app_colors.dart';
+import 'package:task/core/data/models/user_model.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});

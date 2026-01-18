@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
-import 'package:task/core/constants.dart';
-import 'package:task/features/auth/data/models/user_model.dart';
+import 'package:task/core/utils/constants.dart';
+import 'package:task/core/data/models/user_model.dart';
 import 'package:task/features/profile/data/data_source/profile_data_source.dart';
 
 @LazySingleton(as: ProfileDataSource)

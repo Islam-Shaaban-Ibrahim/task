@@ -1,13 +1,13 @@
 import 'dart:convert';
 
 import 'package:injectable/injectable.dart';
-import 'package:task/core/constants.dart';
+import 'package:task/core/utils/constants.dart';
 import 'package:task/core/utils/helper_methods.dart';
-import 'package:task/core/result.dart';
-import 'package:task/core/storage/secure_storage.dart';
+import 'package:task/core/utils/result.dart';
+import 'package:task/core/utils/storage/secure_storage.dart';
 import 'package:task/features/auth/data/data_source/auth_data_source.dart';
-import 'package:task/features/auth/data/models/user_model.dart';
-import 'package:task/features/auth/domain/entities/user_entity.dart';
+import 'package:task/core/data/models/user_model.dart';
+import 'package:task/core/domain/entities/user_entity.dart';
 import 'package:task/features/auth/domain/repository/auth_repository.dart';
 import 'package:task/features/auth/domain/use_cases/register_use_case.dart';
 import 'package:task/features/auth/domain/use_cases/reset_password_use_case.dart';

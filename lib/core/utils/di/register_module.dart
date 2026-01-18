@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
-import 'package:task/core/constants.dart';
-import 'package:task/core/storage/secure_storage.dart';
+import 'package:task/core/utils/constants.dart';
+import 'package:task/core/utils/storage/secure_storage.dart';
 
 @module
 abstract class RegisterModule {

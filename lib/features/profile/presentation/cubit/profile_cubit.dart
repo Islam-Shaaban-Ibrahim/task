@@ -3,7 +3,7 @@ import 'package:injectable/injectable.dart';
 import 'package:task/features/profile/domain/use_cases/get_profile_use_case.dart';
 import 'package:task/features/profile/presentation/cubit/profile_state.dart';
 
-@singleton
+@injectable
 class ProfileCubit extends Cubit<ProfileState> {
   final GetProfileUseCase getProfileUseCase;
   ProfileCubit(this.getProfileUseCase) : super(ProfileInitial());

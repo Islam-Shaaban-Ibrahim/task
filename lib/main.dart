@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:task/core/di/service_locator.dart';
-import 'package:task/core/router/app_router.dart';
-import 'package:task/core/theming/app_theme.dart';
+import 'package:task/core/utils/di/service_locator.dart';
+import 'package:task/core/utils/router/app_router.dart';
+import 'package:task/core/utils/theming/app_theme.dart';
 import 'package:task/features/auth/presentation/cubit/auth_cubit.dart';
 
 void main() {

@@ -1,3 +1,4 @@
+// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:equatable/equatable.dart';
 
 class UserEntity extends Equatable {
@@ -33,6 +34,28 @@ class UserEntity extends Equatable {
     id,
   ];
   bool get isVerified => verificationCode == null;
+
+  UserEntity copyWith({
+    String? name,
+    String? email,
+    Role? role,
+    String? verificationCode,
+    String? updatedAt,
+    String? createdAt,
+    int? id,
+    bool? isBanned,
+  }) {
+    return UserEntity(
+      name: name ?? this.name,
+      email: email ?? this.email,
+      role: role ?? this.role,
+      verificationCode: verificationCode ?? this.verificationCode,
+      updatedAt: updatedAt ?? this.updatedAt,
+      createdAt: createdAt ?? this.createdAt,
+      id: id ?? this.id,
+      isBanned: isBanned ?? this.isBanned,
+    );
+  }
 }
 
 enum Role { user, admin, manager }
