@@ -25,7 +25,8 @@ abstract class RegisterModule {
         },
         onResponse: (response, handler) {
           final data = response.data;
-          if (data is Map && data['status'] == false) {
+          if ((data is Map && data['status'] == false) ||
+              data['status'] == null) {
             return handler.reject(
               DioException(
                 requestOptions: response.requestOptions,

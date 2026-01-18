@@ -1,5 +1,7 @@
 import 'package:task/core/result.dart';
 import 'package:task/features/auth/domain/entities/user_entity.dart';
+import 'package:task/features/auth/domain/use_cases/register_use_case.dart';
+import 'package:task/features/auth/domain/use_cases/reset_password_use_case.dart';
 
 abstract class AuthRepository {
   Future<Result<UserEntity>> register(RegisterParams params);
@@ -7,8 +9,10 @@ abstract class AuthRepository {
     required String email,
     required String verificationCode,
   });
+  Future<Result<bool>> forgotPassword({required String email});
   Future<Result<UserEntity>> login({
     required String email,
     required String password,
   });
+  Future<Result<bool>> resetPassword(ResetPasswordParams params);
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:task/core/router/app_router.dart';
 import 'package:task/core/theming/app_colors.dart';
 import 'package:task/core/utils/helper_methods.dart';
 import 'package:task/core/widgets/custom_button.dart';
@@ -76,6 +77,12 @@ class _EmailVerificationScreenState extends State<EmailVerificationScreen> {
           listener: (_, state) {
             if (state is VerifyEmailSuccess) {
               showSnackBar('Verification successful', context);
+              Navigator.pushNamedAndRemoveUntil(
+                context,
+                AppRoutes.login,
+                (route) => false,
+                arguments: widget.user.email,
+              );
             }
 
             if (state is VerifyEmailError) {

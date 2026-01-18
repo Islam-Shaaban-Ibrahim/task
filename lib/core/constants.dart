@@ -3,6 +3,8 @@ class APIConstants {
   static const String registerEndPoint = '/register';
   static const String loginEndPoint = '/login';
   static const String verifyEmailEndPoint = '/verify';
+  static const String forgotPasswordEmailEndPoint = '/forgot-password';
+  static const String resetPasswordEmailEndPoint = '/reset-password';
 }
 
 class CacheConstants {

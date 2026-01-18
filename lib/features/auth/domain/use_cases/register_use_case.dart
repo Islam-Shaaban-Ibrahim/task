@@ -11,3 +11,25 @@ class RegisterUseCase {
     return repository.register(params);
   }
 }
+
+class RegisterParams {
+  final String email;
+  final String password;
+  final String passwordConfirmation;
+  final String name;
+  RegisterParams({
+    required this.email,
+    required this.password,
+    required this.passwordConfirmation,
+    required this.name,
+  });
+
+  Map<String, dynamic> toMap() {
+    return <String, dynamic>{
+      'name': name,
+      'email': email,
+      'password': password,
+      'password_confirmation': passwordConfirmation,
+    };
+  }
+}

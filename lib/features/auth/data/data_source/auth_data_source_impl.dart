@@ -3,7 +3,8 @@ import 'package:injectable/injectable.dart';
 import 'package:task/core/constants.dart';
 import 'package:task/features/auth/data/data_source/auth_data_source.dart';
 import 'package:task/features/auth/data/models/user_model.dart';
-import 'package:task/features/auth/domain/entities/user_entity.dart';
+import 'package:task/features/auth/domain/use_cases/register_use_case.dart';
+import 'package:task/features/auth/domain/use_cases/reset_password_use_case.dart';
 
 @LazySingleton(as: AuthDataSource)
 class AuthDataSourceImpl implements AuthDataSource {
@@ -40,6 +41,24 @@ class AuthDataSourceImpl implements AuthDataSource {
       APIConstants.loginEndPoint,
       data: {'email': email, 'password': password},
     );
-    return response.data as Map<String, dynamic>;
+    return response.data['data'];
+  }
+
+  @override
+  Future<bool> forgotPassword({required String email}) async {
+    final response = await _dio.post(
+      APIConstants.forgotPasswordEmailEndPoint,
+      data: {'email': email},
+    );
+    return response.data['status'] ?? false;
+  }
+
+  @override
+  Future<bool> resetPassword(ResetPasswordParams params) async {
+    final response = await _dio.post(
+      APIConstants.resetPasswordEmailEndPoint,
+      data: params.toMap(),
+    );
+    return response.data['status'] ?? false;
   }
 }

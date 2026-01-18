@@ -8,6 +8,16 @@ extension AuthStatesX on AuthStates {
       this is VerifyEmailError ||
       this is VerifyEmailLoading ||
       this is VerifyEmailSuccess;
+
+  bool get isForgotPassword =>
+      this is ForgotPasswordError ||
+      this is ForgotPasswordLoading ||
+      this is ForgotPasswordSuccess;
+
+  bool get isResetPassword =>
+      this is ResetPasswordError ||
+      this is ResetPasswordLoading ||
+      this is ResetPasswordSuccess;
 }
 
 sealed class AuthStates extends Equatable {
@@ -54,6 +64,44 @@ class VerifyEmailSuccess extends AuthStates {
 class VerifyEmailError extends AuthStates {
   final String message;
   const VerifyEmailError(this.message);
+  @override
+  List<Object?> get props => [message];
+}
+
+class ForgotPasswordLoading extends AuthStates {
+  const ForgotPasswordLoading();
+  @override
+  List<Object?> get props => [];
+}
+
+class ForgotPasswordSuccess extends AuthStates {
+  const ForgotPasswordSuccess();
+  @override
+  List<Object?> get props => [];
+}
+
+class ForgotPasswordError extends AuthStates {
+  final String message;
+  const ForgotPasswordError(this.message);
+  @override
+  List<Object?> get props => [message];
+}
+
+class ResetPasswordLoading extends AuthStates {
+  const ResetPasswordLoading();
+  @override
+  List<Object?> get props => [];
+}
+
+class ResetPasswordSuccess extends AuthStates {
+  const ResetPasswordSuccess();
+  @override
+  List<Object?> get props => [];
+}
+
+class ResetPasswordError extends AuthStates {
+  final String message;
+  const ResetPasswordError(this.message);
   @override
   List<Object?> get props => [message];
 }

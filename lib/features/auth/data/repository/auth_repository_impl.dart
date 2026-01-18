@@ -9,6 +9,8 @@ import 'package:task/features/auth/data/data_source/auth_data_source.dart';
 import 'package:task/features/auth/data/models/user_model.dart';
 import 'package:task/features/auth/domain/entities/user_entity.dart';
 import 'package:task/features/auth/domain/repository/auth_repository.dart';
+import 'package:task/features/auth/domain/use_cases/register_use_case.dart';
+import 'package:task/features/auth/domain/use_cases/reset_password_use_case.dart';
 
 @LazySingleton(as: AuthRepository)
 class AuthRepositoryImpl implements AuthRepository {
@@ -57,13 +59,33 @@ class AuthRepositoryImpl implements AuthRepository {
         email: email,
         password: password,
       );
-      final data = response['data'];
-      final user = UserModel.fromJson(data['user']);
+
+      final user = UserModel.fromJson(response['user']);
 
       await _secureStorage.save(CacheConstants.tokenKey, response['token']);
       await _secureStorage.save(CacheConstants.user, jsonEncode(user.toJson()));
 
       return Result.success(user.toEntity);
+    } catch (e) {
+      return Result.failure(mapException(e));
+    }
+  }
+
+  @override
+  Future<Result<bool>> forgotPassword({required String email}) async {
+    try {
+      final response = await _dataSource.forgotPassword(email: email);
+      return Result.success(response);
+    } catch (e) {
+      return Result.failure(mapException(e));
+    }
+  }
+
+  @override
+  Future<Result<bool>> resetPassword(ResetPasswordParams params) async {
+    try {
+      final response = await _dataSource.resetPassword(params);
+      return Result.success(response);
     } catch (e) {
       return Result.failure(mapException(e));
     }

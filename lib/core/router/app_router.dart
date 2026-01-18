@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:task/core/screens/splash_screen.dart';
 import 'package:task/features/auth/domain/entities/user_entity.dart';
 import 'package:task/features/auth/presentation/screens/email_verification_screen.dart';
+import 'package:task/features/auth/presentation/screens/forgot_password_screen.dart';
+import 'package:task/features/auth/presentation/screens/login_screen.dart';
 import 'package:task/features/auth/presentation/screens/register_screen.dart';
+import 'package:task/features/auth/presentation/screens/reset_password_screen.dart';
 
 class AppRouter {
   static Route<dynamic> generateRoute(RouteSettings settings) {
@@ -11,10 +14,21 @@ class AppRouter {
         return MaterialPageRoute(builder: (_) => SplashScreen());
       case AppRoutes.register:
         return MaterialPageRoute(builder: (_) => RegisterScreen());
+      case AppRoutes.login:
+        return MaterialPageRoute(
+          builder: (_) => LoginScreen(email: settings.arguments as String?),
+        );
       case AppRoutes.verifyEmail:
         return MaterialPageRoute(
           builder: (_) =>
               EmailVerificationScreen(user: settings.arguments as UserEntity),
+        );
+      case AppRoutes.forgotPassword:
+        return MaterialPageRoute(builder: (_) => ForgotPasswordScreen());
+      case AppRoutes.resetPassword:
+        return MaterialPageRoute(
+          builder: (_) =>
+              ResetPasswordScreen(email: settings.arguments as String),
         );
 
       default:

@@ -18,7 +18,12 @@ import '../../features/auth/data/data_source/auth_data_source_impl.dart'
     as _i985;
 import '../../features/auth/data/repository/auth_repository_impl.dart' as _i409;
 import '../../features/auth/domain/repository/auth_repository.dart' as _i961;
+import '../../features/auth/domain/use_cases/forgot_password_use_case.dart'
+    as _i897;
+import '../../features/auth/domain/use_cases/login_use_case.dart' as _i1038;
 import '../../features/auth/domain/use_cases/register_use_case.dart' as _i1010;
+import '../../features/auth/domain/use_cases/reset_password_use_case.dart'
+    as _i169;
 import '../../features/auth/domain/use_cases/verify_email_use_case.dart'
     as _i421;
 import '../../features/auth/presentation/cubit/auth_cubit.dart' as _i117;
@@ -44,8 +49,17 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i619.SecureStorage>(),
       ),
     );
+    gh.singleton<_i897.ForgotPasswordUseCase>(
+      () => _i897.ForgotPasswordUseCase(gh<_i961.AuthRepository>()),
+    );
+    gh.singleton<_i1038.LoginUseCase>(
+      () => _i1038.LoginUseCase(gh<_i961.AuthRepository>()),
+    );
     gh.singleton<_i1010.RegisterUseCase>(
       () => _i1010.RegisterUseCase(gh<_i961.AuthRepository>()),
+    );
+    gh.singleton<_i169.ResetPasswordUseCase>(
+      () => _i169.ResetPasswordUseCase(gh<_i961.AuthRepository>()),
     );
     gh.singleton<_i421.VerifyEmailUseCase>(
       () => _i421.VerifyEmailUseCase(gh<_i961.AuthRepository>()),
@@ -54,6 +68,9 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i117.AuthCubit(
         gh<_i1010.RegisterUseCase>(),
         gh<_i421.VerifyEmailUseCase>(),
+        gh<_i1038.LoginUseCase>(),
+        gh<_i897.ForgotPasswordUseCase>(),
+        gh<_i169.ResetPasswordUseCase>(),
       ),
     );
     return this;

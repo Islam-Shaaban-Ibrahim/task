@@ -29,4 +29,9 @@ class Validator {
         ? null
         : 'Name must be at least 3 characters';
   }
+
+  static String? isValidField(String? value) {
+    if (value == null || value.isEmpty) return 'Field is required';
+    return null;
+  }
 }

@@ -37,7 +37,8 @@ String mapException(Object error) {
     }
 
     // Server responded with error status
-    if (error.response != null && error.response?.data['status'] == false) {
+    if ((error.response != null && error.response?.data['status'] == false) ||
+        (error.response?.data['status'] == null)) {
       final errorMessage = _getErrorMessageFromResponse(error.response!.data);
       if (errorMessage.isNotEmpty) {
         return errorMessage;

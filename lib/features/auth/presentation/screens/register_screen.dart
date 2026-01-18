@@ -5,7 +5,7 @@ import 'package:task/core/utils/helper_methods.dart';
 import 'package:task/core/utils/validator.dart';
 import 'package:task/core/widgets/custom_button.dart';
 import 'package:task/core/widgets/default_text_form_field.dart';
-import 'package:task/features/auth/domain/entities/user_entity.dart';
+import 'package:task/features/auth/domain/use_cases/register_use_case.dart';
 import 'package:task/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:task/features/auth/presentation/cubit/auth_states.dart';
 
@@ -28,10 +28,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
   void initState() {
     super.initState();
 
-    nameController = TextEditingController(text: 'John Doe');
-    emailController = TextEditingController(text: 'enI5Q@example.com');
-    passwordController = TextEditingController(text: '12345678');
-    confirmPasswordController = TextEditingController(text: '12345678');
+    nameController = TextEditingController();
+    emailController = TextEditingController();
+    passwordController = TextEditingController();
+    confirmPasswordController = TextEditingController();
   }
 
   @override
@@ -47,6 +47,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   Widget build(BuildContext context) {
     final style = Theme.of(context).textTheme;
     return BlocListener<AuthCubit, AuthStates>(
+      listenWhen: (previous, current) => current.isAuth,
       listener: (_, state) {
         if (state is AuthSuccess) {
           showSnackBar('Registration successful', context);
@@ -108,6 +109,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   const SizedBox(height: 10),
                   Center(
                     child: BlocBuilder<AuthCubit, AuthStates>(
+                      buildWhen: (previous, current) => current.isAuth,
                       builder: (context, state) {
                         return CustomButton(
                           title: 'Create Account',
@@ -126,6 +128,21 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           },
                         );
                       },
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  Center(
+                    child: TextButton(
+                      onPressed: () {
+                        Navigator.pushReplacementNamed(
+                          context,
+                          AppRoutes.login,
+                        );
+                      },
+                      child: Text(
+                        'Already have an account?',
+                        style: style.titleMedium,
+                      ),
                     ),
                   ),
                 ],
